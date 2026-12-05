@@ -1,0 +1,61 @@
+import streamlit as st
+import pandas as pd
+
+# Set page configuration
+st.set_page_config(page_title="Length, Weight, and Temperature Converter", page_icon=":mag:")
+st.title("Length, Weight, and Temperature Converter")
+
+# Initialize conversion history
+conversion_history = st.session_state.get("conversion_history", pd.DataFrame(columns=["Category", "Value", "From Units", "To Units", "Converted Value"]))
+
+# Create a form for user input
+with st.form(key="conversion_form"):
+    st.header("Choose Category and Units")
+    category = st.selectbox("Category", ["Length", "Weight", "Temperature"])
+    value = st.number_input("Value", value=0.0, step=0.1)
+    from_units = st.selectbox("From Units", ["meters", "grams", "degrees Celsius", "degrees Fahrenheit", "degrees Kelvin"])
+    to_units = st.selectbox("To Units", ["meters", "grams", "degrees Celsius", "degrees Fahrenheit", "degrees Kelvin"])
+
+    submitted = st.form_submit_button("Convert")
+
+# Check if the form has been submitted
+if submitted:
+    # Convert the value
+    if category == "Length":
+        if from_units == "meters":
+            converted_value = value * 1000
+        elif from_units == "grams":
+            converted_value = value * 0.001
+        elif from_units == "degrees Celsius":
+            converted_value = value + 273.15
+        elif from_units == "degrees Fahrenheit":
+            converted_value = (value - 32) * 5/9
+        elif from_units == "degrees Kelvin":
+            converted_value = value + 273.15
+    elif category == "Weight":
+        if from_units == "grams":
+            converted_value = value / 1000
+        elif from_units == "meters":
+            converted_value = value * 1000
+        elif from_units == "degrees Celsius":
+            converted_value = value * 9/5 + 32
+        elif from_units == "degrees Fahrenheit":
+            converted_value = (value - 32) * 5/9
+        elif from_units == "degrees Kelvin":
+            converted_value = value + 273.15
+    elif category == "Temperature":
+        if from_units == "degrees Celsius":
+            converted_value = value + 273.15
+        elif from_units == "degrees Fahrenheit":
+            converted_value = (value - 32) * 5/9
+        elif from_units == "degrees Kelvin":
+            converted_value = value + 273.15
+
+    # Add the conversion to the history
+    conversion_history = pd.concat([conversion_history, pd.DataFrame([{"Category": category, "Value": value, "From Units": from_units, "To Units": to_units, "Converted Value": converted_value}])], ignore_index=True)
+    # Clear the form
+    st.rerun()
+
+# Display the conversion history
+st.header("Conversion History")
+st.dataframe(conversion_history)

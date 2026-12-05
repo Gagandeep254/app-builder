@@ -1,0 +1,71 @@
+import streamlit as st
+import pandas as pd
+import numpy as np
+import altair as alt
+import math
+import random
+import datetime
+import time
+import json
+import re
+import statistics
+import collections
+import itertools
+import dataclasses
+import string
+import decimal
+import uuid
+import calendar
+import io
+import csv
+
+# Set up the page configuration
+st.set_page_config(page_title="Daily Habit Tracker", page_icon="📅")
+st.title("Daily Habit Tracker")
+
+# Initialize session state
+st.session_state.setdefault('habits', pd.DataFrame(columns=['habit', 'description', 'streak', 'completed']))
+
+# Function to add a new habit
+def add_habit():
+    st.session_state.habits = pd.DataFrame(columns=['habit', 'description', 'streak', 'completed'])
+    new_habit = st.text_input("Enter a new habit:")
+    if new_habit:
+        st.session_state.habits = pd.concat([st.session_state.habits, pd.DataFrame({'habit': [new_habit], 'description': [st.session_state.habits['habit'].iloc[-1] if 'habit' in st.session_state.habits.columns else new_habit], 'streak': 0, 'completed': False}, index=[len(st.session_state.habits)]).reset_index(drop=True)], ignore_index=True)
+
+# Function to mark a habit as done today
+def mark_done():
+    habit = st.session_state.habits['habit'].iloc[st.session_state.habits['completed'].argmax()]
+    st.session_state.habits.loc[st.session_state.habits['habit'] == habit, 'completed'] = True
+    st.session_state.habits['streak'] = st.session_state.habits['completed'].cumsum()
+
+# Function to show the streak count for each habit
+def show_streaks():
+    st.write("Streaks:")
+    for index, row in st.session_state.habits.iterrows():
+        st.write(f"{row['habit']} - {row['streak']} days streak")
+
+# Function to reset all habits
+def reset_habits():
+    st.session_state.habits['completed'] = False
+    st.session_state.habits['streak'] = 0
+
+# Display the current habits
+st.write("Habits:")
+st.dataframe(st.session_state.habits)
+
+# Display the add habit button
+if st.button("Add a New Habit"):
+    add_habit()
+
+# Display the mark as done button
+if st.button("Mark as Done"):
+    mark_done()
+
+# Display the show streaks button
+if st.button("Show Streaks"):
+    show_streaks()
+
+# Display the reset all habits button
+if st.button("Reset All Habits"):
+    reset_habits()

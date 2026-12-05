@@ -1,0 +1,67 @@
+import streamlit as st
+import pandas as pd
+from datetime import datetime
+
+st.set_page_config(page_title="Length, Weight, Temperature Converter", page_icon="🧮")
+st.title("Length, Weight, Temperature Converter")
+
+# Define categories and units
+category_dict = {
+    "Length": ["meters", "feet", "kilometers", "yards", "inches"],
+    "Weight": ["grams", "pounds", "kilograms", "ounces", "stones"],
+    "Temperature": ["degrees Celsius", "degrees Fahrenheit", "degrees Kelvin"]
+}
+
+# Function to convert units
+def convert(value, from_unit, to_unit):
+    conversion_factors = {
+        "Length": {
+            "meters": 1,
+            "feet": 0.3048,
+            "kilometers": 0.001,
+            "yards": 0.9144,
+            "inches": 39.37
+        },
+        "Weight": {
+            "grams": 1,
+            "pounds": 0.453592,
+            "kilograms": 1000,
+            "ounces": 28.3495,
+            "stones": 6.35029
+        },
+        "Temperature": {
+            "degrees Celsius": 1,
+            "degrees Fahrenheit": 9/5,
+            "degrees Kelvin": 1
+        }
+    }
+    conversion_factor = conversion_factors["Length"][from_unit] / conversion_factors["Length"][to_unit]
+    converted_value = value * conversion_factor
+    return converted_value
+
+# Input widgets
+category = st.selectbox("Choose a category:", list(category_dict.keys()))
+from_unit = st.selectbox("Choose the units to convert from:", category_dict[category])
+to_unit = st.selectbox("Choose the units to convert to:", category_dict[category])
+value = st.number_input("Enter the value to convert:", step=0.01)
+
+# Convert the value
+if "conversion_history" in st.session_state:
+    st.session_state.conversion_history.append({"category": category, "from_unit": from_unit, "to_unit": to_unit, "value": value, "converted_value": converted_value})
+    st.session_state.conversion_history = st.session_state.conversion_history
+
+# Conversion history
+if "conversion_history" in st.session_state:
+    st.session_state.conversion_history.append({"category": category, "from_unit": from_unit, "to_unit": to_unit, "value": value, "converted_value": converted_value})
+    st.session_state.conversion_history = st.session_state.conversion_history
+
+# Display history
+if "conversion_history" in st.session_state:
+    history_df = pd.DataFrame(st.session_state.conversion_history)
+    st.write("Conversion History:")
+    st.dataframe(history_df)
+
+# Reset conversion history
+reset_button = st.button("Reset History")
+if reset_button:
+    st.session_state.conversion_history = []
