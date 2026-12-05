@@ -14,7 +14,7 @@ from app_builder.llm import LLM, LLMError, build_llm
 from app_builder.models import BuildRequest, BuildResult
 
 app = FastAPI(
-    title="AI App Builder",
+    title="App Builder",
     version=__version__,
     description="Turns an app idea into a working Streamlit app. Every app is run headless "
                 "and every button is clicked before it is returned; errors are sent back to "

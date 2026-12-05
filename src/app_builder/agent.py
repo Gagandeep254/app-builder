@@ -360,5 +360,5 @@ def readme(spec: AppSpec, requirements: str) -> str:
     return (f"# {spec.title}\n\n{spec.summary}\n\n## Features\n\n{features}\n\n"
             "## Run it\n\n```bash\npip install -r requirements.txt\nstreamlit run app.py\n```\n\n"
             f"Requirements: {', '.join(requirements.split())}.\n\n"
-            "_Generated with [AI App Builder](https://github.com/Gagandeep254/ai-app-builder)"
+            "_Generated with [App Builder](https://github.com/Gagandeep254/app-builder)"
             " and tested headless: every button was clicked before it was handed over._\n")

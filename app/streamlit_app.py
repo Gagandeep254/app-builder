@@ -1,4 +1,4 @@
-"""Streamlit UI for the AI App Builder.  Run:  streamlit run app/streamlit_app.py"""
+"""Streamlit UI for the App Builder.  Run:  streamlit run app/streamlit_app.py"""
 
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ from app_builder.models import BuildRequest, BuildResult
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 
-st.set_page_config(page_title="AI App Builder", page_icon="🛠️", layout="wide")
+st.set_page_config(page_title="App Builder", page_icon="🛠️", layout="wide")
 
 STATUS_ICON = {"Passed": "✅", "Failed": "❌", "Warning": "⚠️"}
 CRITERIA_LABELS = {"features": "Features", "usability": "Usability",
@@ -55,7 +55,7 @@ def md_table(header: list[str], rows: list[list[str]]) -> str:
 def start_preview(result: BuildResult) -> str:
     """Run the generated app with Streamlit on another port so it can be tried right away."""
     stop_preview()
-    folder = Path(tempfile.gettempdir(), "ai-app-builder-preview", result.folder)
+    folder = Path(tempfile.gettempdir(), "app-builder-preview", result.folder)
     folder.mkdir(parents=True, exist_ok=True)
     for name, content in result.files().items():
         (folder / name).write_text(content, encoding="utf-8")
@@ -154,7 +154,7 @@ def show_result(result: BuildResult) -> None:
         st.code(result.requirements, language=None)
 
 
-st.title("🛠️ AI App Builder")
+st.title("🛠️ App Builder")
 st.caption("Describe an app and get a working Streamlit app. Every app is run headless "
            "before you see it: the inputs are filled in, every button is clicked, and any "
            "error is sent back to the model to fix.")

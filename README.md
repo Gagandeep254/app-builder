@@ -1,6 +1,6 @@
-# AI App Builder
+# App Builder
 
-[![CI](https://github.com/Gagandeep254/ai-app-builder/actions/workflows/ci.yml/badge.svg)](https://github.com/Gagandeep254/ai-app-builder/actions/workflows/ci.yml)
+[![CI](https://github.com/Gagandeep254/app-builder/actions/workflows/ci.yml/badge.svg)](https://github.com/Gagandeep254/app-builder/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![FastAPI](https://img.shields.io/badge/API-FastAPI-009688)
 ![Streamlit](https://img.shields.io/badge/UI-Streamlit-FF4B4B)
@@ -80,8 +80,8 @@ Problems I ran into with a small local model, and how they're handled:
 ## Getting started
 
 ```bash
-git clone https://github.com/Gagandeep254/ai-app-builder.git
-cd ai-app-builder
+git clone https://github.com/Gagandeep254/app-builder.git
+cd app-builder
 python -m venv .venv
 .venv\Scripts\activate          # macOS/Linux: source .venv/bin/activate
 pip install -e ".[dev]"
@@ -140,7 +140,7 @@ build step.
 ## Project structure
 
 ```
-ai-app-builder/
+app-builder/
 ├── src/app_builder/
 │   ├── agent.py          # plan, write, test, repair, review
 │   ├── sandbox.py        # runs the app headless in a separate process
@@ -187,7 +187,7 @@ them on Python 3.11 to 3.13.
 - Multi-page apps and a choice of templates (dashboard, form, game)
 - Editing an existing app: "add a dark mode", "add a CSV export"
 - Part of the upcoming **AI Integration Platform**, together with the Blog Writing Agent,
-  LinkedIn Post Generator and AI Email Generator
+  LinkedIn Post Generator and Email Generator
 
 ## Author
 
