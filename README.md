@@ -192,7 +192,7 @@ them on Python 3.11 to 3.13.
 ## Author
 
 **Gagandeep Kaur**, AI/ML Engineer · [GitHub](https://github.com/Gagandeep254) ·
-[LinkedIn](https://www.linkedin.com/in/gagandeep-kaur-a2784a354)
+[LinkedIn](https://www.linkedin.com/in/gagandeep-kaur-ai)
 
 ## License
 
